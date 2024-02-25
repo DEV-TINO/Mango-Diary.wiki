@@ -42,7 +42,7 @@
 
 ### 2. Get Emoji
 
-- **Endpoint:** `/emoji/:emoji_id`
+- **Endpoint:** `/emoji/search/:emoji_id`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -98,7 +98,7 @@
 
 ### 4. Get Post
 
-- **Endpoint:** `/post/:post_id`
+- **Endpoint:** `/post/search/:post_id`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
