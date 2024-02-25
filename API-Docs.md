@@ -1,5 +1,8 @@
 # API Documentation
 
+- Host
+`http://18.117.80.209:3333/`
+
 ## Endpoints
 
 ### 1. Get All Emoji
