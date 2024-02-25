@@ -13,6 +13,7 @@
 - **Response:**
   - `data`: Array of objects containing:
     - `emoji_id`: Integer (unique)
+    - `emoji_type`: String (e.g. 'MJ', 'JY')
     - `emoji_color_type`: String (e.g., 'gray')
     - `emoji_name`: String
     - `emoji_subtitle`: String
@@ -23,6 +24,7 @@
   "data": [
     {
       "emoji_id": 0,
+      "emoji_type": "MJ",
       "emoji_color_type": "gray",
       "emoji_name": "happy",
       "emoji_subtitle": "한줄정보...",
@@ -30,6 +32,7 @@
     },
     {
       "emoji_id": 1,
+      "emoji_type": "MJ",
       "emoji_color_type": "color",
       "emoji_name": "happy",
       "emoji_subtitle": "한줄정보...",
@@ -48,6 +51,7 @@
 - **Response:**
   - `data`: Object containing:
     - `emoji_id`: Integer (unique)
+    - `emoji_type`: String
     - `emoji_color_type`: String
     - `emoji_name`: String
     - `emoji_subtitle`: String
@@ -57,6 +61,7 @@
 {
   "data": {
     "emoji_id": 0,
+    "emoji_type": "MJ",
     "emoji_color_type": "gray",
     "emoji_name": "happy",
     "emoji_subtitle": "한줄정보...",
@@ -70,13 +75,15 @@
 - **Endpoint:** `/post/all`
 - **Method:** `POST`
 - **Request:**
-  - `month`: String (format: '01' ~ '12')
-  - `year`: String (e.g., '2019')
+  - `post_month`: String (format: '01' ~ '12')
+  - `post_year`: String (e.g., '2019')
+  - `post_type`: String (e.g. 'MJ', 'JY')
 - **Request Example:**
 ```json
 {
-  "month": "01",
-  "year": "2019"
+  "post_month": "01",
+  "post_year": "2019",
+  "post_type": "MJ"
 }
 ```
 - **Response:**
@@ -105,6 +112,7 @@
 - **Response:**
   - `data`: Object containing:
     - `post_id`: Integer (unique)
+    - `post_type`: String (e.g. 'MJ' or 'JY')
     - `post_year`: String
     - `post_month`: String (format: '01' ~ '12')
     - `post_date`: String (format: '01' ~ '31')
@@ -116,6 +124,7 @@
 {
   "data": {
     "post_id": 0,
+    "post_type": "MJ",
     "post_year": "2019",
     "post_month": "01",
     "post_date": "03",
@@ -131,6 +140,7 @@
 - **Endpoint:** `/post/create`
 - **Method:** `POST`
 - **Request:**
+  - `post_type`: String (e.g. 'MJ' or 'JY')
   - `post_year`: String
   - `post_month`: String (format: '01' ~ '12')
   - `post_date`: String (format: '01' ~ '31')
@@ -149,55 +159,12 @@
 }
 ```
 - **Response:**
-  - `data`: Object containing:
-    - `success`: Boolean
-    - `post_id`: Integer (unique)
+  - `success`: Boolean
+  - `post_id`: Integer (unique)
 - **Response Examples:**
 ```json
 {
-  "data": {
-    "success": true,
-    "post_id": 0
-  }
-}
-```
-
-### 6. Get Statistic
-
-- **Endpoint:** `/statistic`
-- **Method:** `POST`
-- **Request:**
-  - `month`: String (format: '01' ~ '12')
-  - `year`: String
-- **Request Example:**
-```json
-{
-  "month": "01",
-  "year": "2019"
-}
-```
-- **Response:**
-  - `data`: Array of objects containing:
-    - `statistic_rank`: Integer (range: 1 ~ 5)
-    - `statistic_emoji_id`: Integer (unique)
-    - `statistic_count`: Integer
-    - `statistic_comment`: String
-- **Response Examples:**
-```json
-{
-  "data": [
-    {
-      "statistic_rank": 1,
-      "statistic_emoji_id": 0,
-      "statistic_count": 0,
-      "statistic_comment": "한줄정보..."
-    },
-    {
-      "statistic_rank": 2,
-      "statistic_emoji_id": 2,
-      "statistic_count": 0,
-      "statistic_comment": "한줄정보..."
-    }
-  ]
+  "success": true,
+  "post_id": 0
 }
 ```
